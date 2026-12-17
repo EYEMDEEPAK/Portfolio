@@ -139,6 +139,17 @@ footer{margin-top:64px;background:var(--ink);color:#fff}
 .talk-btn:hover span{translate:5px 0}
 .talk :focus-visible{outline-color:var(--gold)}
 @media(max-width:760px){.talk{grid-template-columns:1fr;gap:32px;padding:24px 24px 32px;text-align:center}.talk p{margin-inline:auto}}
+#menu{display:none}
+@media(max-width:760px){
+header.wrap{position:relative}
+#menu{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;font:700 .95rem var(--body);color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:8px;cursor:pointer}
+#menu i{width:16px;height:12px;border-block:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+#menu[aria-expanded=true]{background:var(--gold)}
+header nav{display:none;position:absolute;z-index:20;top:100%;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:var(--panel);border:2px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--gold)}
+header nav.open{display:grid}
+header nav a:last-child{grid-column:1/-1;justify-content:center}
+header nav a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -147,8 +158,19 @@ footer{margin-top:64px;background:var(--ink);color:#fff}
 <!-- ===== TOP MENU ===== -->
 <header class="wrap">
   <b>Deepak Mourya</b>
-  <nav aria-label="Sections"><a href="#stats">Stats</a><a href="#video">Video</a><a href="#work">Content</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sections"><i aria-hidden="true"></i>Menu</button>
+  <nav id="sections" aria-label="Sections"><a href="#stats">Stats</a><a href="#video">Video</a><a href="#work">Content</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 </header>
+<script>
+(function(){
+  var btn=document.getElementById('menu'),nav=document.querySelector('header nav');
+  function set(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open)}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(!e.target.closest('header'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
 
 <!-- ===== HERO: name, role, intro ===== -->
 <div class="wrap hero">
